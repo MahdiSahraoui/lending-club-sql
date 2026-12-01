@@ -124,6 +124,12 @@ Serious lateness (31-120 days) rises from 0.03% in grade A to 0.88% in grade G. 
 
 The data is clean overall. The one real gap is employment length, missing for 5.7% of loans. The 11 loans with a missing or impossible dti are left out of Queries 6 and 7. SQL idea: `UNION ALL` stacks many one-line checks into a single report.
 
+## Spot check against the raw file
+
+To make sure the loading and cleaning did not change any numbers, I compared 10 loans field by field against the original Kaggle file: issue date, amount, term, interest rate, grade, status, income, dti, and the cleaned issue month. The 10 loans come from [`sql/08_spot_check_sample.sql`](sql/08_spot_check_sample.sql), which picks them with a fixed formula so anyone gets the same 10. [`spot_check_raw.py`](spot_check_raw.py) prints the raw rows for comparison.
+
+**Result: 10 of 10 matched on every field** after the two planned cleaning steps. "Jul-2015" became "2015-07", and the raw term `" 60 months"` (with a leading space) became the number 60. For example, loan 53101593 reads Jul-2015, $30,000, 60 months, 12.29%, grade C, Charged Off, $157,000 income, dti 12.02 in both places.
+
 ## 6. Insight: does debt-to-income predict default?
 
 | dti bucket | loans | default_pct |
