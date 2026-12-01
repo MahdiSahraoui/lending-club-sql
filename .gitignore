@@ -1,0 +1,5 @@
+# Too big for GitHub. Anyone can rebuild them with load_data.py.
+data/
+*.db
+
+__pycache__/

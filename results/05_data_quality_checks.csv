@@ -1,0 +1,14 @@
+check_name,rows_flagged
+missing int_rate,0
+missing grade,0
+missing loan_status,0
+missing annual_inc,0
+missing dti,2
+missing emp_length,23817
+duplicate id (extra rows),0
+int_rate > 40 or <= 0,0
+dti < 0 or > 100,9
+annual_inc = 0,2
+loan_amnt outside 1K-40K,0
+grade not A-G,0
+issue_month not in 2015,0
