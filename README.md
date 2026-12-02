@@ -154,11 +154,3 @@ Riskier grades might simply have higher dti, so Query 7 repeats this inside each
 ## Finding
 
 **Borrowers with more debt compared to their income default more, even after accounting for Lending Club's own grade.** Default rises from 13% for borrowers with dti under 10 to 25% for dti over 30. It rises inside every single grade too: among grade A borrowers it goes from 4.1% to 7.2%. So dti carries risk information that the grade does not fully capture, and a lender could use it to price loans more accurately within each grade.
-
-## Next step with Hive's data
-
-With Hive's own data, I would look at first-payment default by marketing channel, to see which ways of finding customers bring in borrowers who miss their very first payment.
-
----
-
-Built with Claude Code; I wrote or reviewed every query and verified results against the raw data.
