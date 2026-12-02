@@ -1,8 +1,8 @@
 -- 7. Same idea as query 6, but inside each grade. Riskier grades may simply
 -- have higher dti, so this checks whether dti still matters among borrowers
 -- that Lending Club gave the same grade.
--- In SQLite, (dti_bucket = '1) 0-10') is 1 when true and 0 when false,
--- so SUM of it counts the loans in that bucket.
+-- One row per grade and dti bucket. The loans column shows how many loans each
+-- percent is based on. A percent from a few hundred loans is less certain.
 WITH b AS (
     SELECT
         grade,
@@ -18,10 +18,10 @@ WITH b AS (
 )
 SELECT
     grade,
-    ROUND(100.0 * SUM(CASE WHEN dti_bucket = '1) 0-10'  THEN is_bad END) / SUM(dti_bucket = '1) 0-10'),  2) AS dti_0_10,
-    ROUND(100.0 * SUM(CASE WHEN dti_bucket = '2) 10-20' THEN is_bad END) / SUM(dti_bucket = '2) 10-20'), 2) AS dti_10_20,
-    ROUND(100.0 * SUM(CASE WHEN dti_bucket = '3) 20-30' THEN is_bad END) / SUM(dti_bucket = '3) 20-30'), 2) AS dti_20_30,
-    ROUND(100.0 * SUM(CASE WHEN dti_bucket = '4) 30+'   THEN is_bad END) / SUM(dti_bucket = '4) 30+'),   2) AS dti_30_plus
+    dti_bucket,
+    COUNT(*)                                  AS loans,
+    SUM(is_bad)                               AS bad_loans,
+    ROUND(100.0 * SUM(is_bad) / COUNT(*), 2)  AS default_pct
 FROM b
-GROUP BY grade
-ORDER BY grade;
+GROUP BY grade, dti_bucket
+ORDER BY grade, dti_bucket;

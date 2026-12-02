@@ -15,10 +15,8 @@ DB_FILE = "data/lending_club_2015.db"
 
 # Only these columns go into the database. The raw file has about 150.
 COLUMNS = [
-    "id", "loan_amnt", "term", "int_rate", "grade", "sub_grade",
-    "issue_d", "loan_status", "annual_inc", "dti", "purpose",
-    "home_ownership", "emp_length", "addr_state", "fico_range_low",
-    "revol_util", "total_pymnt",
+    "id", "loan_amnt", "term", "int_rate", "grade", "issue_d",
+    "loan_status", "annual_inc", "dti", "emp_length", "fico_range_low",
 ]
 
 # Turns "Dec-2015" into "2015-12" so months sort in the right order.
@@ -37,10 +35,9 @@ def clean(chunk):
     chunk["term_months"] = chunk["term"].str.extract(r"(\d+)", expand=False).astype("Int64")
     chunk = chunk.drop(columns=["term"])
 
-    # Rates are numbers in this file, but strip a "%" just in case.
-    for col in ["int_rate", "revol_util"]:
-        chunk[col] = pd.to_numeric(chunk[col].astype(str).str.replace("%", "").str.strip(),
-                                   errors="coerce")
+    # int_rate is a number in this file, but strip a "%" just in case.
+    chunk["int_rate"] = pd.to_numeric(chunk["int_rate"].astype(str).str.replace("%", "").str.strip(),
+                                      errors="coerce")
     return chunk
 
 
@@ -49,7 +46,7 @@ def main():
     total = 0
 
     # chunksize=100_000 means pandas reads 100K rows at a time,
-    # so the whole 1.6 GB file never has to fit in memory at once.
+    # so the whole 1.7 GB (unzipped) file never has to fit in memory at once.
     reader = pd.read_csv(RAW_FILE, usecols=COLUMNS, chunksize=100_000, low_memory=False)
     for i, chunk in enumerate(reader):
         chunk = clean(chunk)

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 425" font-family="Arial, sans-serif" font-size="13">
+<rect width="740" height="425" fill="#ffffff"/>
+<text x="20" y="26" font-size="17" font-weight="bold" fill="#191919">Default rate by grade and loan term, 2015 loans</text>
+<text x="20" y="46" fill="#666666">Percent charged off or in default by the end of 2018</text>
+<line x1="50" x2="550" y1="370" y2="370" stroke="#e7e7e7"/>
+<text x="44" y="374" text-anchor="end" fill="#666666">0%</text>
+<line x1="50" x2="550" y1="320" y2="320" stroke="#e7e7e7"/>
+<text x="44" y="324" text-anchor="end" fill="#666666">10%</text>
+<line x1="50" x2="550" y1="270" y2="270" stroke="#e7e7e7"/>
+<text x="44" y="274" text-anchor="end" fill="#666666">20%</text>
+<line x1="50" x2="550" y1="220" y2="220" stroke="#e7e7e7"/>
+<text x="44" y="224" text-anchor="end" fill="#666666">30%</text>
+<line x1="50" x2="550" y1="170" y2="170" stroke="#e7e7e7"/>
+<text x="44" y="174" text-anchor="end" fill="#666666">40%</text>
+<line x1="50" x2="550" y1="120" y2="120" stroke="#e7e7e7"/>
+<text x="44" y="124" text-anchor="end" fill="#666666">50%</text>
+<line x1="50" x2="550" y1="70" y2="70" stroke="#e7e7e7"/>
+<text x="44" y="74" text-anchor="end" fill="#666666">60%</text>
+<text x="70" y="391" text-anchor="middle" fill="#191919">A</text>
+<text x="148" y="391" text-anchor="middle" fill="#191919">B</text>
+<text x="226" y="391" text-anchor="middle" fill="#191919">C</text>
+<text x="304" y="391" text-anchor="middle" fill="#191919">D</text>
+<text x="382" y="391" text-anchor="middle" fill="#191919">E</text>
+<text x="460" y="391" text-anchor="middle" fill="#191919">F</text>
+<text x="538" y="391" text-anchor="middle" fill="#191919">G</text>
+<text x="304" y="413" text-anchor="middle" fill="#666666">Loan grade (A = lowest risk)</text>
+<polyline points="70,342.9 148,310.6 226,272.9 304,239.0 382,205.9 460,158.4 538,142.2" fill="none" stroke="#257de0" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="70" cy="342.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade A: 5.42%</title></circle>
+<circle cx="148" cy="310.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade B: 11.89%</title></circle>
+<circle cx="226" cy="272.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade C: 19.43%</title></circle>
+<circle cx="304" cy="239.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade D: 26.2%</title></circle>
+<circle cx="382" cy="205.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade E: 32.81%</title></circle>
+<circle cx="460" cy="158.4" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade F: 42.33%</title></circle>
+<circle cx="538" cy="142.2" r="4" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>36 months, grade G: 45.56%</title></circle>
+<text x="550" y="154.2" fill="#191919">36 months</text>
+<polyline points="70,341.4 148,311.6 226,272.6 304,224.8 382,196.3 460,156.1 538,131.8" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="70" cy="341.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade A: 5.71%</title></circle>
+<circle cx="148" cy="311.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade B: 11.69%</title></circle>
+<circle cx="226" cy="272.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade C: 19.49%</title></circle>
+<circle cx="304" cy="224.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade D: 29.03%</title></circle>
+<circle cx="382" cy="196.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade E: 34.74%</title></circle>
+<circle cx="460" cy="156.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade F: 42.78%</title></circle>
+<circle cx="538" cy="131.8" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, all loans, grade G: 47.63%</title></circle>
+<text x="550" y="131.8" fill="#191919">60 months, all loans</text>
+<polyline points="70,318.4 148,270.6 226,215.6 304,160.9 382,138.1 460,106.0 538,93.2" fill="none" stroke="#f47230" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="70" cy="318.4" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade A: 10.33%</title></circle>
+<circle cx="148" cy="270.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade B: 19.87%</title></circle>
+<circle cx="226" cy="215.6" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade C: 30.89%</title></circle>
+<circle cx="304" cy="160.9" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade D: 41.81%</title></circle>
+<circle cx="382" cy="138.1" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade E: 46.39%</title></circle>
+<circle cx="460" cy="106.0" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade F: 52.8%</title></circle>
+<circle cx="538" cy="93.2" r="4" fill="#f47230" stroke="#ffffff" stroke-width="1.5"><title>60 months, finished only, grade G: 55.36%</title></circle>
+<text x="550" y="97.2" fill="#191919">60 months, finished only</text>
+</svg>

@@ -1,0 +1,11 @@
+id,raw_issue_d,clean_issue_month,raw_term,clean_term_months,fields_checked,fields_matched,result
+53101593,Jul-2015,2015-07, 60 months,60,9,9,MATCH
+63249214,Nov-2015,2015-11, 36 months,36,9,9,MATCH
+63449220,Oct-2015,2015-10, 36 months,36,9,9,MATCH
+62549193,Oct-2015,2015-10, 36 months,36,9,9,MATCH
+54848962,Jul-2015,2015-07, 60 months,60,9,9,MATCH
+38448470,Jan-2015,2015-01, 36 months,36,9,9,MATCH
+37948455,Jan-2015,2015-01, 36 months,36,9,9,MATCH
+66096616,Dec-2015,2015-12, 36 months,36,9,9,MATCH
+63496538,Oct-2015,2015-10, 36 months,36,9,9,MATCH
+51996193,Jun-2015,2015-06, 36 months,36,9,9,MATCH

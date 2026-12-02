@@ -1,4 +1,4 @@
-# Too big for GitHub. Anyone can rebuild them with load_data.py.
+# Too big to keep in the repo. Anyone can rebuild them with load_data.py.
 data/
 *.db
 

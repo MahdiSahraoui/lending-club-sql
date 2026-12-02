@@ -4,13 +4,24 @@ How did the 421,095 personal loans Lending Club issued in 2015 turn out? This pr
 
 All result tables below come from the CSV files in [`results/`](results/), so you can see the numbers without running anything.
 
+## Key findings
+
+- **Grades sort risk well.** Default rises from 5% in grade A to 47% in grade G.
+- **60-month loans look riskier than 36-month loans of the same grade.** Their default rates are already close to or above the 36-month rates, and 14% to 45% of them (depending on grade) were still running when the data ends.
+- **Debt-to-income (dti) predicts default, even within each grade.** Overall, default goes from 13% for dti under 10 to 25% for dti of 30 or more. Grade G has few loans, so its pattern is less certain.
+- **FICO score also adds information within a grade.** In grades A to E, default falls at every step up in FICO score.
+
+![Default rate by grade for 36-month and 60-month loans](results/default_by_grade_and_term.svg)
+
+The dashed line counts only finished 60-month loans. The final 60-month rate is probably between the two orange lines (see section 2).
+
 ## Data
 
 - Source: [All Lending Club loan data](https://www.kaggle.com/datasets/wordsforthewise/lending-club) on Kaggle, file `accepted_2007_to_2018Q4.csv.gz` (2.26 million loans, 151 columns).
-- I kept only loans issued in 2015 (421,095 rows) and 17 columns.
-- The data is a snapshot from the end of 2018. Every 36-month loan from 2015 is finished, but about a third of 60-month loans are still being paid. Query 2 and Query 3 handle this.
+- I kept only loans issued in 2015 (421,095 rows) and 11 columns.
+- The data is a snapshot from the end of 2018. Almost every 36-month loan from 2015 is finished (99.95%), but about a third of 60-month loans are still being paid. Query 2 and Query 3 handle this.
 
-**Definitions used in every query**
+**Definitions used in the default-rate queries (2, 3, 6, 7, 9)**
 - Bad loan = status "Charged Off" or "Default".
 - `default_pct` = bad loans / all loans.
 - `default_pct_fin` = bad loans / finished loans only (Fully Paid, Charged Off, Default).
@@ -18,10 +29,12 @@ All result tables below come from the CSV files in [`results/`](results/), so yo
 ## How to run
 
 ```
-pip install pandas
+pip install -r requirements.txt
 # put accepted_2007_to_2018Q4.csv.gz in data/raw/
-python load_data.py      # builds data/lending_club_2015.db (about 2 minutes)
-python run_queries.py    # runs every file in sql/ and writes results/*.csv
+python load_data.py      # builds data/lending_club_2015.db (under a minute)
+python run_queries.py    # runs every file in sql/, writes one CSV per query to results/
+python spot_check_raw.py # checks 10 loans against the raw file, writes results/spot_check_comparison.csv
+python make_chart.py     # draws results/default_by_grade_and_term.svg
 ```
 
 The database can also be opened in [DB Browser for SQLite](https://sqlitebrowser.org/) to run the queries by hand.
@@ -29,9 +42,10 @@ The database can also be opened in [DB Browser for SQLite](https://sqlitebrowser
 | File | What it does |
 |---|---|
 | `load_data.py` | Reads the raw file 100K rows at a time, keeps 2015 loans, turns "Dec-2015" into "2015-12" and " 36 months" into 36, saves to SQLite |
-| `sql/01` to `sql/08` | One question per file, with comments |
+| `sql/01` to `sql/09` | One question per file, with comments |
 | `run_queries.py` | Runs all SQL files, saves each result as a CSV |
-| `spot_check_raw.py` | Prints the original raw rows for 10 sample loans, for checking by hand |
+| `spot_check_raw.py` | Compares 10 sample loans field by field with the raw file, saves `results/spot_check_comparison.csv` |
+| `make_chart.py` | Draws the chart at the top from the Query 2 results |
 
 ## 1. Loan status funnel
 
@@ -45,7 +59,7 @@ The database can also be opened in [DB Browser for SQLite](https://sqlitebrowser
 | Late (16-30 days) | 279 | 0.07 |
 | Default | 1 | 0.00 |
 
-Close to one in five 2015 loans was charged off. SQL idea: a window function, `SUM(COUNT(*)) OVER ()`, gives the grand total on every row so each count can be turned into a percent.
+Close to one in five 2015 loans was charged off. Nearly all bad loans are "Charged Off": only 1 loan has the status "Default". SQL idea: a window function, `SUM(COUNT(*)) OVER ()`, gives the grand total on every row so each count can be turned into a percent.
 
 ## 2. Default rate by grade and term
 
@@ -66,9 +80,9 @@ Close to one in five 2015 loans was charged off. SQL idea: a window function, `S
 | G | 36 | 248 | 45.56 | 46.12 | 98.79 |
 | G | 60 | 1,919 | 47.63 | 55.36 | 86.03 |
 
-Default rates rise steadily from A (about 5%) to G (about 46%), so the grades do sort borrowers by risk.
+Default rates rise steadily from A (about 5%) to G (about 47%), so the grades do sort borrowers by risk.
 
-Term matters more than it first looks. For 60-month loans, `default_pct` already equals the 36-month rate while 30 to 45% of those loans are still running, so the final 60-month rate can only go higher. `default_pct_fin` overstates it, because loans that go bad finish early, so the true final rate is somewhere between the two columns. Either way, a 60-month loan is riskier than a 36-month loan of the same grade.
+Term matters more than it first looks. For 60-month loans, `default_pct` is already close to or above the 36-month rate while 14% to 45% of those loans (depending on grade) are still running, so the final 60-month rate can only go higher. `default_pct_fin` overstates it, because loans that go bad finish early, so the true final rate is probably between the two columns. This points to 60-month loans being riskier than 36-month loans of the same grade. The one grade where the 60-month rate is still lower is B (11.69% vs 11.89%), and 41% of those 60-month loans are still running.
 
 ## 3. Default rate by vintage (issue month) and term
 
@@ -89,9 +103,9 @@ Term matters more than it first looks. For 60-month loans, `default_pct` already
 
 (Full table with loan counts: [`results/03_default_by_vintage_and_term.csv`](results/03_default_by_vintage_and_term.csv).)
 
-The 36-month vintages are all finished, and their default rate is flat at 14% to 16% all year. So loan quality did not change much during 2015.
+The 36-month vintages are almost all finished (at most 0.15% still current in any month), and their default rate is flat at 14% to 16% all year. So loan quality did not change much during 2015.
 
-The 60-month vintages look better later in the year (22.7% in October vs 25.6% in January), but that is a timing effect, not better borrowers. Later vintages have had less time to go bad, and more of them are still current (35% vs 24%). Comparing cohorts at different ages without adjusting for this would give the wrong answer.
+The 60-month vintages look better later in the year (22.7% in October vs 25.6% in January), but that does not show better borrowers. Later vintages have had less time to go bad, and more of them are still current (35% vs 24%). Comparing cohorts at different ages without adjusting for this can give the wrong answer.
 
 ## 4. Late-payment buckets by grade
 
@@ -124,9 +138,9 @@ Serious lateness (31-120 days) rises from 0.03% in grade A to 0.88% in grade G. 
 
 The data is clean overall. The one real gap is employment length, missing for 5.7% of loans. The 11 loans with a missing or impossible dti are left out of Queries 6 and 7. SQL idea: `UNION ALL` stacks many one-line checks into a single report.
 
-## Spot check against the raw file
+## 5b. Spot check against the raw file
 
-To make sure the loading and cleaning did not change any numbers, I compared 10 loans field by field against the original Kaggle file: issue date, amount, term, interest rate, grade, status, income, dti, and the cleaned issue month. The 10 loans come from [`sql/08_spot_check_sample.sql`](sql/08_spot_check_sample.sql), which picks them with a fixed formula so anyone gets the same 10. [`spot_check_raw.py`](spot_check_raw.py) prints the raw rows for comparison.
+To make sure the loading and cleaning did not change any numbers, 10 loans were compared field by field against the original Kaggle file: issue date, amount, term, interest rate, grade, status, income, dti, and the cleaned issue month. The 10 loans come from [`sql/08_spot_check_sample.sql`](sql/08_spot_check_sample.sql), which picks them with a fixed formula so anyone gets the same 10. [`spot_check_raw.py`](spot_check_raw.py) finds the same loans in the raw file, checks all 9 fields, and saves the result to [`results/spot_check_comparison.csv`](results/spot_check_comparison.csv).
 
 **Result: 10 of 10 matched on every field** after the two planned cleaning steps. "Jul-2015" became "2015-07", and the raw term `" 60 months"` (with a leading space) became the number 60. For example, loan 53101593 reads Jul-2015, $30,000, 60 months, 12.29%, grade C, Charged Off, $157,000 income, dti 12.02 in both places.
 
@@ -139,18 +153,40 @@ To make sure the loading and cleaning did not change any numbers, I compared 10 
 | 20-30 | 133,191 | 20.12 |
 | 30+ | 53,105 | 25.27 |
 
-Riskier grades might simply have higher dti, so Query 7 repeats this inside each grade (default %):
+Riskier grades might simply have higher dti, so Query 7 repeats this inside each grade. Each cell shows default %, with the number of loans in brackets:
 
-| grade | dti 0-10 | 10-20 | 20-30 | 30+ |
+| grade | 0-10 | 10-20 | 20-30 | 30+ |
 |---|---:|---:|---:|---:|
-| A | 4.05 | 5.18 | 6.77 | 7.22 |
-| B | 10.02 | 11.29 | 13.09 | 13.91 |
-| C | 16.65 | 18.13 | 20.96 | 22.34 |
-| D | 23.33 | 25.95 | 28.72 | 30.50 |
-| E | 27.78 | 32.18 | 36.13 | 37.50 |
-| F | 34.81 | 40.26 | 43.64 | 49.80 |
-| G | 44.49 | 46.16 | 48.62 | 50.00 |
+| A | 4.05 (16,246) | 5.18 (34,583) | 6.77 (19,708) | 7.22 (2,799) |
+| B | 10.02 (20,743) | 11.29 (50,590) | 13.09 (36,202) | 13.91 (10,071) |
+| C | 16.65 (16,990) | 18.13 (46,723) | 20.96 (39,913) | 22.34 (16,939) |
+| D | 23.33 (7,384) | 25.95 (20,919) | 28.72 (20,648) | 30.50 (13,697) |
+| E | 27.78 (3,823) | 32.18 (11,435) | 36.13 (12,161) | 37.50 (7,526) |
+| F | 34.81 (1,017) | 40.26 (3,281) | 43.64 (3,726) | 49.80 (1,793) |
+| G | 44.49 (272) | 46.16 (782) | 48.62 (833) | 50.00 (280) |
+
+**Small cells:** grade G has only 272 to 833 loans per cell. The 50.00% for G with dti 30+ is exactly 140 bad loans out of 280. The gap between the lowest and highest dti cells in grade G (44.49% vs 50.00%) is small enough to be chance. Grades A to F have over 1,000 loans in every cell.
+
+## 7. Does FICO still predict default within the same grade?
+
+Query 9 ([`sql/09_default_by_fico_within_grade.sql`](sql/09_default_by_fico_within_grade.sql)) uses the same method with the borrower's FICO credit score. Each cell shows default %, with the number of loans in brackets:
+
+| grade | 660-679 | 680-699 | 700-739 | 740+ |
+|---|---:|---:|---:|---:|
+| A | 8.09 (6,364) | 6.94 (15,902) | 5.42 (31,180) | 3.40 (19,890) |
+| B | 13.05 (39,051) | 12.53 (32,100) | 10.83 (36,468) | 8.66 (9,987) |
+| C | 20.90 (52,989) | 19.52 (35,222) | 17.04 (27,781) | 16.74 (4,575) |
+| D | 28.88 (31,322) | 27.10 (18,130) | 25.15 (11,746) | 23.83 (1,456) |
+| E | 35.51 (18,022) | 33.87 (10,251) | 31.48 (5,947) | 29.40 (728) |
+| F | 44.67 (5,348) | 41.74 (2,798) | 37.84 (1,472) | 40.20 (199) |
+| G | 49.17 (1,267) | 45.38 (584) | 43.80 (274) | 45.24 (42) |
+
+Yes for grades A to E: default falls at every step up in FICO score. In grade A it goes from 8.09% (660-679) to 3.40% (740+). In grades F and G it falls until the 740+ group, then ticks up, but those two cells have only 199 and 42 loans, so they say little.
 
 ## Finding
 
-**Borrowers with more debt compared to their income default more, even after accounting for Lending Club's own grade.** Default rises from 13% for borrowers with dti under 10 to 25% for dti over 30. It rises inside every single grade too: among grade A borrowers it goes from 4.1% to 7.2%. So dti carries risk information that the grade does not fully capture, and a lender could use it to price loans more accurately within each grade.
+**Borrowers with more debt compared to their income default more, even after accounting for Lending Club's own grade.** Default rises from 13% for borrowers with dti under 10 to 25% for dti over 30. It rises inside every grade too: among grade A borrowers it goes from 4.1% to 7.2%. Grade G is the weakest evidence because it has few loans. So dti carries risk information that the grade does not fully capture, and a lender could test using it to price loans more accurately within each grade.
+
+---
+
+Built with Claude Code; I wrote or reviewed every query and verified results against the raw data.
