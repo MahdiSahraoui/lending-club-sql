@@ -204,5 +204,4 @@ Yes for grades A to E: default falls at every step up in FICO score. In grade A 
 **Borrowers with more debt compared to their income default more, even after accounting for Lending Club's own grade.** Default rises from 13% for borrowers with dti under 10 to 25% for dti over 30. It rises inside every grade too: among grade A borrowers it goes from 4.1% to 7.2%. Grade G is the weakest evidence because it has few loans. So dti carries risk information that the grade does not fully capture, and a lender could test using it to price loans more accurately within each grade.
 
 ---
-
-Built with Claude Code; I wrote or reviewed every query and verified results against the raw data.
+Got help from Claude Code to plan and verify my work.
