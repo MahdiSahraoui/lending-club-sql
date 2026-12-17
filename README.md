@@ -15,6 +15,18 @@ All result tables below come from the CSV files in [`results/`](results/), so yo
 
 The dashed line counts only finished 60-month loans. The final 60-month rate is probably between the two orange lines (see section 2).
 
+## Power BI dashboard
+
+![Power BI dashboard of Lending Club 2015 default rates](powerbi/dashboard.png)
+
+I built this one-page dashboard in Power BI Desktop from the same database. Slicers for grade and term update every chart. To explore it, download [`powerbi/lending_club_dashboard.pbix`](powerbi/lending_club_dashboard.pbix) and open it in Power BI Desktop (free, Windows).
+
+- **Model:** a star schema, with one loans table connected to a small grades table and a date table.
+- **Measures (DAX):** total loans, total defaults, and default rate = defaults / loans.
+- **Checks:** [`check_powerbi.py`](check_powerbi.py) compares the exported data with the database and the SQL results. I also compared the finished dashboard with the SQL results under five slicer settings, and all matched.
+
+The matrix leaves out the 11 loans with a missing or impossible dti, the same as Queries 6 and 7.
+
 ## Data
 
 - Source: [All Lending Club loan data](https://www.kaggle.com/datasets/wordsforthewise/lending-club) on Kaggle, file `accepted_2007_to_2018Q4.csv.gz` (2.26 million loans, 151 columns).
@@ -35,6 +47,8 @@ python load_data.py      # builds data/lending_club_2015.db (under a minute)
 python run_queries.py    # runs every file in sql/, writes one CSV per query to results/
 python spot_check_raw.py # checks 10 loans against the raw file, writes results/spot_check_comparison.csv
 python make_chart.py     # draws results/default_by_grade_and_term.svg
+python export_powerbi.py # writes the three CSV files for the dashboard to powerbi/
+python check_powerbi.py  # compares those files with the database and results/
 ```
 
 The database can also be opened in [DB Browser for SQLite](https://sqlitebrowser.org/) to run the queries by hand.
@@ -46,6 +60,8 @@ The database can also be opened in [DB Browser for SQLite](https://sqlitebrowser
 | `run_queries.py` | Runs all SQL files, saves each result as a CSV |
 | `spot_check_raw.py` | Compares 10 sample loans field by field with the raw file, saves `results/spot_check_comparison.csv` |
 | `make_chart.py` | Draws the chart at the top from the Query 2 results |
+| `export_powerbi.py` | Saves the loans, grades and dates tables for Power BI (`loans.csv` is too big to keep in the repo, so this rebuilds it) |
+| `check_powerbi.py` | Checks those three files against the database and the SQL results |
 
 ## 1. Loan status funnel
 
